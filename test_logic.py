@@ -1,5 +1,5 @@
 from decimal import Decimal
-from logic import get_balance, split_expense ,settle_up
+from logic import Group, get_balance, split_expense ,settle_up
 
 def test_split_100_by_3_loses_no_money():
     result = split_expense(Decimal("100"), ["Nikhil","Darshil", "Deeti"])
@@ -34,3 +34,8 @@ def test_settle_up_trip():
 def test_settle_up_2():
     result = settle_up({"Deeti": Decimal("-300"), "Darshil": Decimal("300")})
     assert result == [("Deeti", "Darshil", Decimal("300"))]
+def test_groups_keep_separate_expenses():
+    goa = Group("Goa Trip")
+    manali = Group("Manali Trip")
+    goa.add_expense("Nikhil", Decimal("300"), "Tea", ["Nikhil", "Deeti"])
+    assert manali.expenses == {}

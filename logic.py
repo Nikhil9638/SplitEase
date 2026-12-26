@@ -49,3 +49,27 @@ def settle_up(balance):
         balance[taker] -= amount
     return payments
 
+
+class Group:
+    def __init__(self, name):
+        self.name = name
+        self.expenses = {}
+
+    def balances(self):
+        return get_balance(self.expenses)
+    
+    def add_expense(self,payer,amount,description,members):
+        if payer not in self.expenses:
+            self.expenses[payer]=[]
+        self.expenses[payer].append({
+            "Amount":amount,
+            "Expense":description,
+            "split_to":members,
+        })
+    def balances(self):
+        return get_balance(self.expenses)
+    def settle(self):
+        return settle_up(self.balances())
+    def __repr__(self):
+        return f"Group:{self.name}"        
+    
