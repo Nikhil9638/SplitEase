@@ -26,4 +26,4 @@ class Split(models.Model):
     expense=models.ForeignKey(Expense,on_delete=models.CASCADE)
     member=models.ForeignKey(Membership,on_delete=models.RESTRICT)      
     share = models.DecimalField(max_digits=10,decimal_places=2)
-    
+        

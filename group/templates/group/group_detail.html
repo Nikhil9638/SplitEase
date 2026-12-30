@@ -9,4 +9,22 @@
             <li> no group yet </li>
         {% endfor %}
 </ul>
-{% endblock %}
+<h3>Balance</h3>
+<ul>
+    {%for member,amount in balance.items %}
+        <li>{{member.name}}:{{amount}} </li>
+    {% endfor %}
+</ul>
+<h3>Payments </h3>
+{% if split_ok %}
+<ul>
+    {%for giver,taker ,amount in payments %}
+        <li>{{giver.name}} pays {{ taker.name }} {{amount}}</li>
+    {%empty%}
+        <li>Everyone is settled </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p> some splits don't add up to the bill , please fix them
+{% endif %}
+{% endblock %}  
