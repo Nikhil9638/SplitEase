@@ -1,0 +1,12 @@
+{% extends "group/base.html" %}
+{% block content %}
+<h2>My group </h2>
+<ul> 
+    <h2> {{group.name}} </h2>
+        {%for expense in expenses %}
+            <li> {{expense.description}}:{{expense.amount}} paid by {{expense.paid_by.name}} </li>
+        {%empty%}
+            <li> no group yet </li>
+        {% endfor %}
+</ul>
+{% endblock %}

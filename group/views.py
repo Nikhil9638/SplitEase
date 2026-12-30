@@ -1,15 +1,19 @@
 from django.shortcuts import render,get_object_or_404
 # Create your views here.
 from django.http import HttpResponse,Http404
-GROUPS = {1:"Goa trip", 2: "Manali trip"}
+
+import group
+from .models import Group,Membership,Expense
 def group_list(request):
-    name = ",".join(GROUPS.values())
-    return HttpResponse(f"My groups: {name}")
+    groups = Group.objects.all()
+    return render(request , "group/group_list.html",{"groups":groups})
+
 
 def group_detail(request,group_id):
-    if group_id not in GROUPS:
-        raise Http404("group not found")
-    group_name=GROUPS[group_id]
-    return HttpResponse(f"{group_id}|{group_name}")
+    group= get_object_or_404(Group,pk=group_id)
+    expenses = group.expense_set.all()
+    return render(request,"group/group_detail.html",{"group":group,"expenses":expenses})
+
+    
 
 
