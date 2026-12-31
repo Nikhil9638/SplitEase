@@ -7,6 +7,16 @@
 </head>
 <body>
     <h1>Splitease</h1>
+    {%if user.is_authenticated %}
+        <p> Hello {{user.username}}</p>
+        <form method="post" action ="{%url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+    {% else %}
+        <a href="{%url 'login' %}">log in </a>
+        <a href="{%url 'signup' %}">signup </a>
+    {% endif %}
     {%block content %}{% endblock %} 
 </body>
 </html>

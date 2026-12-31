@@ -131,3 +131,5 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL="accounts.User"
+LOGIN_REDIRECT_URL="group_list"
+LOGOUT_REDIRECT_URL="login"
