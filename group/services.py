@@ -1,7 +1,7 @@
 from decimal import Decimal 
 from django.db import transaction
 from logic import split_expense
-from .models import Expense,Split
+from .models import Expense,Split,Group
 def create_expense(group,paid_by,description,amount,members):
     with transaction.atomic():
         expense = Expense.objects.create(
@@ -22,4 +22,6 @@ def get_group_balances(group):
         
         
     return balances
+def groups_for(user):
+    return Group.objects.filter(membership__user=user).distinct()
         

@@ -2,11 +2,13 @@ from django.shortcuts import render,get_object_or_404,redirect
 from django.db import transaction
 # Create your views here.
 from logic import settle_up
-from .services import get_group_balances,create_expense
+from .services import get_group_balances,create_expense, groups_for
 from django.http import HttpResponse,Http404
 from .models import Group,Membership,Expense
 from .forms import GroupForm,ExpenseForm
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def  group_create(request):
 
     if request.method == "POST":
@@ -14,6 +16,7 @@ def  group_create(request):
         if form.is_valid():
             with transaction.atomic():
                 group = Group.objects.create(name=form.cleaned_data["name"])
+                Membership.objects.create(group=group,name=request.user.username,user=request.user)
                 for name in form.cleaned_data["members"]:
                     Membership.objects.create(group=group,name=name)
             
@@ -22,8 +25,9 @@ def  group_create(request):
         form=GroupForm()
 
     return render(request,"group/group_form.html",{"form":form})
+@login_required
 def new_expense(request,group_id):
-    group=get_object_or_404(Group,pk=group_id)
+    group=get_object_or_404(groups_for(request.user),pk=group_id)
     if request.method == "POST":
         form=ExpenseForm(request.POST,group=group)
         if form.is_valid():
@@ -33,14 +37,15 @@ def new_expense(request,group_id):
     else:
         form = ExpenseForm(group=group)
     return render(request,"group/new_expense.html",{"form":form,"group":group})
-    
+   
+@login_required 
 def group_list(request):
-    groups = Group.objects.all()
+    groups=groups_for(request.user)
     return render(request , "group/group_list.html",{"groups":groups})
 
-
+@login_required
 def group_detail(request,group_id):
-    group= get_object_or_404(Group,pk=group_id)
+    group= get_object_or_404(groups_for(request.user),pk=group_id)
     expenses = group.expense_set.all()
     balance = get_group_balances(group)
     payments=[]

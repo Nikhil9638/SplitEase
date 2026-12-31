@@ -13,8 +13,8 @@ class GroupForm(forms.Form):
             if name in names:
                 raise forms.ValidationError("Name already in list")
             names.append(name)
-        if len(names) < 2:
-            raise forms.ValidationError("name is fewer then 2")
+        if len(names) < 1:
+            raise forms.ValidationError("Add at least 1 other person")
         
         return names 
 class ExpenseForm(forms.Form):
@@ -27,19 +27,7 @@ class ExpenseForm(forms.Form):
         super().__init__(*args,**kwargs)
         self.fields["paid_by"].queryset=group.membership_set.all()
         self.fields["shared_by"].queryset=group.membership_set.all()
-    def clean_members(self):
-        names=[]
-        for name in self.cleaned_data["members"].split(","):
-            name=name.strip().title()
-            if name=="":
-                continue
-            if name in names:
-                raise forms.ValidationError("Name already in list")
-            names.append(name)
-        if len(names) < 2:
-            raise forms.ValidationError("name is fewer then 2")
-        
-        return names 
+    
         
         
                   
