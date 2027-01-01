@@ -89,9 +89,9 @@ class SplitEaseTests(TestCase):
         self.assertTrue(Membership.objects.filter(group=new_group ,user=self.nikhil).exists())
         
         
-        def test_api_needs_login(self):
-            response = self.client.get("/api/groups/")
-            self.assertEqual(response.status_code, 401)
+    def test_api_needs_login(self):
+        response = self.client.get("/api/groups/")
+        self.assertEqual(response.status_code, 401)
         
         
         
