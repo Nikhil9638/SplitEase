@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Splitease</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 <body>
+    <main class="container">
     <h1>Splitease</h1>
     {%if user.is_authenticated %}
         <p> Hello {{user.username}}</p>
@@ -18,5 +20,6 @@
         <a href="{%url 'signup' %}">signup </a>
     {% endif %}
     {%block content %}{% endblock %} 
+    </main>
 </body>
 </html>
