@@ -1,11 +1,39 @@
 {% extends "group/base.html" %}
+{% load static %}
+{% block title %}Add expense | SplitEase{% endblock %}
 {% block content %}
-<h2>New Expense </h2>
-<form method ="post">
+<form class="sheet narrow" method="post">
+    <p class="soft">{{ group.name }}</p>
+    <h1>Add expense</h1>
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type ="submit">save</button>
+    {{ form.non_field_errors }}
+    {% include "group/field.html" with field=form.description help="For example: Hotel, Food or Taxi." %}
+    {% include "group/field.html" with field=form.amount help="In rupees, like 500 or 99.50." %}
+    <div class="field">
+        <label for="id_paid_by">Paid by</label>
+        <select name="paid_by" id="id_paid_by" required>
+            <option value="">Choose a person</option>
+            {% for member in form.paid_by.field.queryset %}
+                <option value="{{ member.id }}"{% if form.paid_by.value|stringformat:"s" == member.id|stringformat:"s" %} selected{% endif %}>{{ member.name }}</option>
+            {% endfor %}
+        </select>
+        {{ form.paid_by.errors }}
+    </div>
+    <fieldset class="people">
+        <legend>Shared by</legend>
+        {% for box in form.shared_by %}
+            <label for="{{ box.id_for_label }}">{{ box.tag }} {{ box.data.value.instance.name }}</label>
+        {% endfor %}
+        {{ form.shared_by.errors }}
+        <div class="actions">
+            <button class="button light small" type="button" id="everyone" hidden>Select everyone</button>
+            <span class="soft" id="share-preview" aria-live="polite"></span>
+        </div>
+    </fieldset>
+    <div class="actions">
+        <button class="button" type="submit">Add expense</button>
+        <a class="button light" href="{% url 'group_detail' group.id %}">Cancel</a>
+    </div>
 </form>
-
-
-{% endblock %} 
+{% endblock %}
+{% block scripts %}<script src="{% static 'group/expense.js' %}"></script>{% endblock %}

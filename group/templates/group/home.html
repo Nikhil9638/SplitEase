@@ -1,0 +1,33 @@
+{% extends "group/base.html" %}
+{% block title %}SplitEase: split shared bills{% endblock %}
+{% block content %}
+<div class="home">
+    <section>
+        <h1>Everyone paid for something. Who owes whom?</h1>
+        <p class="intro">SplitEase keeps the bills from a trip, a flat or a dinner, and works out who should pay whom.</p>
+        <ol class="steps">
+            <li><strong>Make a group</strong> Add your friends by name. They don't need an account.</li>
+            <li><strong>Add each bill</strong> Say who paid and who shared it. The split is correct to the last paisa.</li>
+            <li><strong>Settle up</strong> See exactly who pays whom, and how much.</li>
+        </ol>
+        <a class="button" href="{% url 'signup' %}">Start a group</a>
+    </section>
+    <section class="example">
+        <div class="sheet">
+            <h2>Example: weekend trip</h2>
+            <ul class="bills">
+                <li><span>Hotel</span><span class="money">₹3,000.00</span><span class="soft">Nikhil paid, shared by 3</span></li>
+                <li><span>Food</span><span class="money">₹900.00</span><span class="soft">Darshil paid, shared by 3</span></li>
+                <li><span>Taxi</span><span class="money">₹600.00</span><span class="soft">Deeti paid, shared by 2</span></li>
+            </ul>
+        </div>
+        <div class="sheet yellow">
+            <h2>Who pays whom</h2>
+            <ul class="pays">
+                <li>Deeti pays Nikhil <span class="money">₹1,000.00</span></li>
+                <li>Darshil pays Nikhil <span class="money">₹700.00</span></li>
+            </ul>
+        </div>
+    </section>
+</div>
+{% endblock %}

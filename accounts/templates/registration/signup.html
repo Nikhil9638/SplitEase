@@ -1,11 +1,13 @@
 {% extends "group/base.html" %}
+{% block title %}Sign up | SplitEase{% endblock %}
 {% block content %}
-<h2>Sign Up</h2>
-<form method ="post">
+<form class="sheet auth" method="post">
+    <h1>Sign up</h1>
+    <p class="intro">Make an account to start your first group.</p>
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type ="submit">Register</button>
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "group/field.html" with help=field.help_text|safe %}{% endfor %}
+    <button class="button wide" type="submit">Sign up</button>
+    <p class="other">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
 </form>
-
-
-{% endblock %} 
+{% endblock %}

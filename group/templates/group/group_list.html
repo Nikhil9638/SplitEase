@@ -1,12 +1,27 @@
 {% extends "group/base.html" %}
+{% block title %}My groups | SplitEase{% endblock %}
 {% block content %}
-<h2>My groups </h2>
-<ul> 
+<div class="page-head">
+    <h1>My groups</h1>
+    {% if groups %}<a class="button" href="{% url 'group_create' %}">New group</a>{% endif %}
+</div>
+{% if groups %}
+<ul class="books">
     {% for group in groups %}
-        <li><a href="{% url 'group_detail' group.id %}">{{ group.name }}</a></li>
-    {% empty %}
-        <li>no group yet </li>
+        <li>
+            <a class="book" href="{% url 'group_detail' group.id %}">
+                <strong>{{ group.name }}</strong>
+                <span class="soft">{% for member in group.membership_set.all %}{{ member.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+                {% with count=group.expense_set.count %}<span>{{ count }} bill{{ count|pluralize }}</span>{% endwith %}
+            </a>
+        </li>
     {% endfor %}
 </ul>
-<a href="{% url 'group_create' %}">Group create </a>
+{% else %}
+<div class="sheet narrow">
+    <h2>No groups yet</h2>
+    <p>Make one for a trip, a flat or a dinner. Then add the bills as you go.</p>
+    <p class="top-gap"><a class="button" href="{% url 'group_create' %}">New group</a></p>
+</div>
+{% endif %}
 {% endblock %}

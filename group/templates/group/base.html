@@ -1,25 +1,30 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Splitease</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <title>{% block title %}SplitEase{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fbd3dc' d='M5 5h10v10H5z'/%3E%3Cpath fill='%23ffe680' d='M3 3h10v10H3z'/%3E%3Cpath fill='%23232c73' d='M1 1h10v10H1z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{% static 'group/style.css' %}">
 </head>
 <body>
-    <main class="container">
-    <h1>Splitease</h1>
-    {%if user.is_authenticated %}
-        <p> Hello {{user.username}}</p>
-        <form method="post" action ="{%url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Log out</button>
-        </form>
-    {% else %}
-        <a href="{%url 'login' %}">log in </a>
-        <a href="{%url 'signup' %}">signup </a>
-    {% endif %}
-    {%block content %}{% endblock %} 
+    <header class="topbar">
+        <a class="brand" href="{% if user.is_authenticated %}{% url 'group_list' %}{% else %}{% url 'home' %}{% endif %}">SplitEase</a>
+        {% if user.is_authenticated %}
+            <span class="who">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="button" type="submit">Log out</button>
+            </form>
+        {% else %}
+            <a class="button" href="{% url 'login' %}">Log in</a>
+            <a class="button" href="{% url 'signup' %}">Sign up</a>
+        {% endif %}
+    </header>
+    <main class="page">
+        {% block content %}{% endblock %}
     </main>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

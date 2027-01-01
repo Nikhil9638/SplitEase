@@ -1,0 +1,212 @@
+/* SplitEase: a bill book with a white page, a yellow copy and a pink copy. */
+
+@font-face {
+    font-family: "Anek Latin";
+    src: url("anek-latin.woff2") format("woff2");
+    font-weight: 100 800;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+/* This second file holds the rupee sign. */
+@font-face {
+    font-family: "Anek Latin";
+    src: url("anek-latin-ext.woff2") format("woff2");
+    font-weight: 100 800;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    unicode-range: U+0100-02FF, U+20A0-20C0;
+}
+
+:root {
+    --desk: #ffffff;
+    --paper: #ffffff;
+    --pink: #fbd3dc;
+    --yellow: #ffe680;
+    --ink: #232c73;      /* carbon-paper blue */
+    --ink-soft: #545c94;
+    --rule: #c3cae6;
+    --owes: #a3163a;
+    --gets: #0b6247;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: "Anek Latin", "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+h1, h2 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; font-stretch: 112%; }
+h2 { font-size: 1.375rem; font-weight: 700; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+}
+.brand { margin-right: auto; font-size: 1.5rem; font-weight: 800; font-stretch: 118%; text-decoration: none; }
+.topbar form { margin: 0; }
+.who { color: var(--ink-soft); overflow-wrap: anywhere; }
+
+.page { max-width: 68rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.page-head > div { min-width: 0; }
+.page-head .button.small { margin-bottom: 0.75rem; }
+.page-head h1 { overflow-wrap: anywhere; }
+.soft { color: var(--ink-soft); }
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.button:hover { background: #161d55; }
+.button.light { background: #fff; color: var(--ink); }
+.button.light:hover { background: #e9ecf8; }
+.topbar .button, .button.small { min-height: 2.5rem; padding: 0.35rem 1rem; }
+
+/* ---------- Sheets of the bill book ---------- */
+.sheet { padding: 1.5rem; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); }
+.sheet h2 { margin-bottom: 0.75rem; }
+.yellow, .pink { position: relative; padding-top: 2rem; }
+.yellow { background: var(--yellow); }
+.pink { background: var(--pink); }
+/* The row of holes where the copy tears off */
+.yellow::before, .pink::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: radial-gradient(circle, var(--desk) 2.5px, transparent 3px) center / 12px 6px repeat-x;
+}
+
+/* ---------- Group list ---------- */
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2.25rem 2rem; }
+.book {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--yellow), 12px 12px 0 var(--pink);
+    text-decoration: none;
+}
+.book strong { font-size: 1.5rem; line-height: 1.15; overflow-wrap: anywhere; }
+.book:hover strong { text-decoration: underline; }
+.book span:last-child { margin-top: auto; padding-top: 0.75rem; }
+
+/* ---------- One group ---------- */
+.group { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.copies { display: grid; gap: 1.25rem; }
+
+.bills li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.bills li > * { overflow-wrap: anywhere; }
+.bills .soft { grid-column: 1; font-size: 0.95rem; }
+.money { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pays li { padding: 0.5rem 0; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.pays .money { display: block; font-size: 2rem; font-weight: 700; font-stretch: 88%; }
+
+.balances li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+.balances li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.balances .you { font-weight: 700; }
+.owes { color: var(--owes); }
+.gets { color: var(--gets); }
+
+/* ---------- Forms ---------- */
+.narrow { max-width: 32rem; }
+.narrow p + .button, .narrow .top-gap { margin-top: 1.25rem; }
+.narrow h1 { margin-bottom: 1.5rem; font-size: 2.25rem; }
+.field { margin-bottom: 1.25rem; }
+.field > label, legend { display: block; padding: 0; margin-bottom: 0.3rem; font-weight: 600; }
+.field input:not([type=checkbox]), .field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+.help { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.95rem; }
+.help ul { padding-left: 1.1rem; list-style: disc; }
+.errorlist { margin: 0.35rem 0; color: var(--owes); font-weight: 600; }
+fieldset { min-width: 0; margin: 0 0 1.25rem; padding: 0; border: 0; }
+.people label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-top: 1px solid var(--rule); cursor: pointer; overflow-wrap: anywhere; }
+.people input { flex: none; margin: 0; width: 1.25rem; height: 1.25rem; accent-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+
+/* ---------- Login and sign up ---------- */
+.auth { max-width: 27rem; margin: 0 auto; padding: 2rem; border-radius: 24px; }
+.auth h1 { font-size: 2.25rem; }
+.auth .intro { margin: 0.4rem 0 1.5rem; color: var(--ink-soft); }
+.button.wide { width: 100%; }
+.other { margin-top: 1.25rem; text-align: center; }
+.other a { font-weight: 600; }
+
+/* ---------- Home page ---------- */
+.home { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.home h1 { max-width: 14ch; }
+.home .intro { max-width: 44ch; margin: 1.25rem 0 2rem; font-size: 1.1875rem; }
+.steps { display: grid; gap: 1rem; max-width: 46ch; margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 3.25rem; counter-increment: step; }
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--yellow);
+    font-weight: 700;
+    line-height: 2.1rem;
+    text-align: center;
+}
+.steps strong { display: block; }
+.example .sheet:first-child { position: relative; z-index: 1; }
+/* The yellow copy slides out from under the white page */
+.example .yellow { margin: -1.5rem 0 0 2rem; padding-top: 3.5rem; }
+.example .yellow::before { top: 2.1rem; }
+.example .pays li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; font-size: 1.0625rem; }
+.example .pays .money { font-size: 1.25rem; }
+
+@media (max-width: 48rem) {
+    .group, .home { grid-template-columns: minmax(0, 1fr); }
+    .home { gap: 2.5rem; }
+    .copies { order: -1; }
+    .page { padding-top: 1.75rem; }
+    .auth { padding: 1.5rem; }
+}

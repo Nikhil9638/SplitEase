@@ -1,36 +1,63 @@
 {% extends "group/base.html" %}
+{% block title %}{{ group.name }} | SplitEase{% endblock %}
 {% block content %}
-<h2>My group </h2>
-<ul> 
-    <h2> {{group.name}} </h2>
-        {%for expense in expenses %}
-            <li> {{expense.description}}:{{expense.amount}} paid by {{expense.paid_by.name}} </li>
-        {%empty%}
-            <li> no group yet </li>
-        {% endfor %}
-</ul>
-<h3>Balance</h3>
-<ul>
-    {%for member,amount in balance.items %}
-        {% if amount < 0 %}
-            <li style="color: red;">{{member.name}}:{{amount}} owes </li>
-        {% else %} 
-            <li style="color:green;">{{member.name}}:{{amount}} get </li>
-        {% endif %}   
-    {% endfor %}
-</ul>
-<h3>Payments </h3>
-{% if split_ok %}
-<ul>
-    {%for giver,taker ,amount in payments %}
-        <li>{{giver.name}} pays {{ taker.name }} {{amount}}</li>
-    {%empty%}
-        <li>Everyone is settled </li>
-    {% endfor %}
-</ul>
-{% else %}
-<p> some splits don't add up to the bill , please fix them </p>
-{% endif %}
-<h3> Add expense </h3>
-<a href="{%url 'new_expense' group.id %}">Add expense</a>
-{% endblock %}  
+<div class="page-head">
+    <div>
+        <p><a class="button light small" href="{% url 'group_list' %}">My groups</a></p>
+        <h1>{{ group.name }}</h1>
+    </div>
+    <a class="button" href="{% url 'new_expense' group.id %}">Add expense</a>
+</div>
+
+<div class="group">
+    <section class="sheet">
+        <h2>Bills</h2>
+        <ul class="bills">
+            {% for expense in expenses %}
+                <li>
+                    <span>{{ expense.description }}</span>
+                    <span class="money">₹{{ expense.amount|floatformat:"2g" }}</span>
+                    <span class="soft">{{ expense.paid_by.name }} paid, shared by {{ expense.split_set.count }}</span>
+                </li>
+            {% empty %}
+                <li><span>No bills yet. Add the first one to see who owes what.</span></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <div class="copies">
+        <section class="sheet yellow">
+            <h2>Who pays whom</h2>
+            {% if split_ok %}
+                <ul class="pays">
+                    {% for giver, taker, amount in payments %}
+                        <li>{{ giver.name }} pays {{ taker.name }} <span class="money">₹{{ amount|floatformat:"2g" }}</span></li>
+                    {% empty %}
+                        <li>Everyone is settled.</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>The shares of one bill don't add up to its amount, so payments can't be worked out. Fix that bill first.</p>
+            {% endif %}
+        </section>
+
+        <section class="sheet pink">
+            <h2>Balances</h2>
+            <ul class="balances">
+                {% for member, amount in balance.items %}
+                    <li>
+                        <span{% if member.user_id == user.id %} class="you"{% endif %}>{{ member.name }}{% if member.user_id == user.id %} (you){% endif %}</span>
+                        {% if amount < 0 %}
+                            <span class="money owes">owes ₹{{ amount|floatformat:"2g"|cut:"-" }}</span>
+                        {% elif amount > 0 %}
+                            <span class="money gets">gets ₹{{ amount|floatformat:"2g" }}</span>
+                        {% else %}
+                            <span class="money">settled</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>
+{% endblock %}

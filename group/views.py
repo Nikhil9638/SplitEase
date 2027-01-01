@@ -8,6 +8,11 @@ from .models import Group,Membership,Expense
 from .forms import GroupForm,ExpenseForm
 from django.contrib.auth.decorators import login_required
 
+def home(request):
+    if request.user.is_authenticated:
+        return redirect("group_list")
+    return render(request,"group/home.html")
+
 @login_required
 def  group_create(request):
 

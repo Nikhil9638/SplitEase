@@ -1,11 +1,15 @@
 {% extends "group/base.html" %}
+{% block title %}New group | SplitEase{% endblock %}
 {% block content %}
-<h2>New group </h2>
-<form method ="post">
+<form class="sheet narrow" method="post">
+    <h1>New group</h1>
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type ="submit">save</button>
+    {{ form.non_field_errors }}
+    {% include "group/field.html" with field=form.name help="A trip, a flat or a dinner." %}
+    {% include "group/field.html" with field=form.members help="Your friends' names, with commas between them. You are added automatically." %}
+    <div class="actions">
+        <button class="button" type="submit">Create group</button>
+        <a class="button light" href="{% url 'group_list' %}">Cancel</a>
+    </div>
 </form>
-
-
-{% endblock %} 
+{% endblock %}
