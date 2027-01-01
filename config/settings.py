@@ -32,6 +32,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'group',
     'accounts',
+    'rest_framework',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -133,3 +134,9 @@ MAILERS = {
 AUTH_USER_MODEL="accounts.User"
 LOGIN_REDIRECT_URL="group_list"
 LOGOUT_REDIRECT_URL="login"
+
+REST_FRAMEWORK={
+        "DEFAULT_AUTHENTICATION_CLASSES":["rest_framework_simplejwt.authentication.JWTAuthentication"],
+        "DEFAULT_PERMISSION_CLASSES":["rest_framework.permissions.IsAuthenticated"],
+        
+    }

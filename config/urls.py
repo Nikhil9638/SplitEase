@@ -17,10 +17,19 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.urls import include,path
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenObtainPairView,TokenRefreshView
 
+from group.api import GroupViewSet
+
+router=DefaultRouter()
+router.register("groups",GroupViewSet,basename="api-group")
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("groups/",include("group.urls")),
     path("accounts/",include("accounts.urls")),
     path("accounts/",include("django.contrib.auth.urls")),
+    path("api/token/",TokenObtainPairView.as_view()),
+    path("api/token/refresh/",TokenRefreshView.as_view()),
+    path("api/",include(router.urls)),
 ]
